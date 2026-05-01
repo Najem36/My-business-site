@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business</title>
+
+<style>
+body { margin:0; font-family: Arial; background:#f4f4f4; }
+
+header {
+    background:#0a2540;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+nav {
+    background:#1e3a5f;
+    text-align:center;
+    padding:10px;
+}
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero {
+    padding:60px;
+    text-align:center;
+    color:white;
+    background:#333;
+}
+
+.container { padding:20px; }
+
+.products, .services {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.box {
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    flex:1 1 250px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+button {
+    background:#0a2540;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+.contact {
+    background:#0a2540;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    font-size:20px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Business</h1>
+    <p>Quality Products & Services</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to Our Business</h1>
+    <p>Order, Book & Pay Easily</p>
+</section>
+
+<div class="container">
+
+<h2 id="shop">🛒 Shop</h2>
+<div class="products">
+
+<div class="box">
+    <h3>Product 1</h3>
+    <p>Price: 50,000 TZS</p>
+    <button onclick="order('Product 1')">Order</button>
+</div>
+
+<div class="box">
+    <h3>Product 2</h3>
+    <p>Price: 80,000 TZS</p>
+    <button onclick="order('Product 2')">Order</button>
+</div>
+
+</div>
+
+<h2 id="booking">📅 Booking</h2>
+<div class="box">
+    <input type="text" id="name" placeholder="Your Name"><br><br>
+    <input type="date" id="date"><br><br>
+    <button onclick="book()">Book Now</button>
+</div>
+
+<h2>💳 Payment</h2>
+<div class="box">
+    <p><strong>M-Pesa:</strong> 07XXXXXXXX</p>
+    <p><strong>Airtel Money:</strong> 07XXXXXXXX</p>
+    <p>After payment, send screenshot via WhatsApp</p>
+</div>
+
+</div>
+
+<section class="contact" id="contact">
+    <h2>Contact</h2>
+    <p>Phone: +255 XXX XXX XXX</p>
+    <p>Location: Arusha, Tanzania</p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/255XXXXXXXXX" target="_blank">💬</a>
+
+<script>
+function order(product) {
+    let phone = "255XXXXXXXXX";
+    let message = "Hello, I want to order " + product;
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
+}
+
+function book() {
+    let name = document.getElementById("name").value;
+    let date = document.getElementById("date").value;
+
+    let phone = "255XXXXXXXXX";
+    let message = "Booking Request:\nName: " + name + "\nDate: " + date;
+
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message));
+}
+</script>
+
+</body>
+  </html>
